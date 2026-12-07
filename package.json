@@ -1,0 +1,32 @@
+{
+  "name": "sprut-check-view",
+  "version": "1.0.0",
+  "description": "Шаблон визуализации тестов для библиотеки sprut-check",
+  "keywords": [
+    "testing",
+    "test-viewer",
+    "sprut-check",
+    "html-report"
+  ],
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build"
+  },
+  "author": "ValesValesskiy",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "readme.md"
+  ],
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^6.0.3",
+    "prettier": "^3.10.2",
+    "sass": "^1.108.2",
+    "sprut-check": "^0.1.0-beta.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

@@ -1,0 +1,154 @@
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New',
+    monospace;
+}
+
+:root,
+[data-theme='dark'] {
+  /* ==========================================================================
+     1. СЛОИ ФОНА (Surfaces) — от самого глубокого (0) к всплывающим (3)
+     ========================================================================== */
+  --surface-0: #111318; /* Подложка приложения (самый глубокий слой, canvas) */
+  --surface-1: #181b22; /* Базовые панели (сайдбар, топбар, рабочая область) */
+  --surface-2: #21252f; /* Карточки, контейнеры, инпуты поверх surface-1 */
+  --surface-3: #2b303d; /* Выпадающие списки, тултипы, hover-состояния поверх surface-2 */
+
+  /* ==========================================================================
+     2. ТЕКСТ И ИКОНКИ (Content) — привязаны к контрасту на конкретном слое
+     ========================================================================== */
+  /* На слоях 0 и 1 */
+  --text-primary-on-1: #e6eaf2;
+  --text-secondary-on-1: #96a0b5;
+  --text-muted-on-1: #5c657a;
+
+  /* На слоях 2 и 3 (чуть выше яркость, чтобы компенсировать более светлый фон) */
+  --text-primary-on-2: #f1f4f9;
+  --text-secondary-on-2: #a3adc2;
+  --text-muted-on-2: #6b758c;
+
+  /* ==========================================================================
+     3. ГРАНИЦЫ И РАЗДЕЛИТЕЛИ (Borders) — строго под свой слой
+     ========================================================================== */
+  --border-on-0: #222630; /* Разделители на самом глубоком фоне */
+  --border-on-1: #2b303d; /* Границы между панелями surface-1 */
+  --border-on-2: #363c4c; /* Границы карточек surface-2 (не потеряются на фоне!) */
+  --border-on-3: #454d61; /* Границы поповеров и активных полей */
+  --border-focus: #38bdf8; /* Универсальная обводка фокуса/выделения */
+
+  /* ==========================================================================
+     4. БРЕНДОВЫЕ И АКЦЕНТНЫЕ РОЛИ (Primary / Accent)
+     ========================================================================== */
+  /* Primary — основной цвет действия (активная вкладка, главная кнопка) */
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --text-on-primary: #091520; /* Тёмный текст, гарантирующий контраст внутри заливки primary */
+  --primary-soft-on-1: rgba(56, 189, 248, 0.12);
+  --primary-soft-on-2: rgba(56, 189, 248, 0.18);
+
+  /* Accent — вторичный акцент (асинхронные ветки, метки времени, связи) */
+  --accent: #c084fc;
+  --accent-hover: #d8b4fe;
+  --text-on-accent: #180926;
+  --accent-soft-on-1: rgba(192, 132, 252, 0.12);
+  --accent-soft-on-2: rgba(192, 132, 252, 0.18);
+
+  /* ==========================================================================
+     5. СЕМАНТИЧЕСКИЕ СТАТУСЫ (Success / Danger / Warning)
+        Разделены по слоям: фон (tint), текст (fg) и бордер для каждого уровня
+     ========================================================================== */
+  /* --- SUCCESS (Тест пройден / Успешный ассерт) --- */
+  --success-fg: #4ade80; /* Яркий текст/иконка на тёмных слоях */
+  --success-solid: #22c55e; /* Плотная заливка (точки графа, бейджи) */
+  --text-on-success: #051b0d; /* Контрастный текст поверх --success-solid */
+
+  --success-bg-on-1: rgba(34, 197, 94, 0.1);
+  --success-border-on-1: rgba(34, 197, 94, 0.28);
+
+  --success-bg-on-2: rgba(34, 197, 94, 0.15);
+  --success-border-on-2: rgba(34, 197, 94, 0.38);
+
+  /* --- DANGER / ERROR (Провал теста / Таймаут / Исключение) --- */
+  --danger-fg: #f87171; /* Текст ошибки на тёмных слоях */
+  --danger-solid: #ef4444; /* Плотная заливка (пилюли, критические узлы) */
+  --text-on-danger: #ffffff; /* Контрастный текст поверх --danger-solid */
+
+  --danger-bg-on-1: rgba(248, 113, 113, 0.1);
+  --danger-border-on-1: rgba(248, 113, 113, 0.3);
+
+  --danger-bg-on-2: rgba(248, 113, 113, 0.16);
+  --danger-border-on-2: rgba(248, 113, 113, 0.42);
+
+  /* --- WARNING (Контрольные точки / Игнорируемые проверки / Медленно) --- */
+  --warning-fg: #fbbf24;
+  --warning-solid: #f59e0b;
+  --text-on-warning: #1c1102;
+
+  --warning-bg-on-1: rgba(251, 191, 36, 0.1);
+  --warning-border-on-1: rgba(251, 191, 36, 0.28);
+
+  --warning-bg-on-2: rgba(251, 191, 36, 0.16);
+  --warning-border-on-2: rgba(251, 191, 36, 0.38);
+}
+
+/* ==========================================================================
+   СВЕТЛАЯ ТЕМА — сохраняет те же контрастные пары и нумерацию слоёв
+   ========================================================================== */
+[data-theme='light'] {
+  --surface-0: #eef2f6;
+  --surface-1: #f8fafc;
+  --surface-2: #ffffff;
+  --surface-3: #f1f5f9;
+
+  --text-primary-on-1: #0f172a;
+  --text-secondary-on-1: #475569;
+  --text-muted-on-1: #94a3b8;
+
+  --text-primary-on-2: #090d16;
+  --text-secondary-on-2: #334155;
+  --text-muted-on-2: #64748b;
+
+  --border-on-0: #cbd5e1;
+  --border-on-1: #e2e8f0;
+  --border-on-2: #cbd5e1;
+  --border-on-3: #94a3b8;
+  --border-focus: #0284c7;
+
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --text-on-primary: #ffffff;
+  --primary-soft-on-1: rgba(2, 132, 199, 0.08);
+  --primary-soft-on-2: rgba(2, 132, 199, 0.14);
+
+  --accent: #9333ea;
+  --accent-hover: #7e22ce;
+  --text-on-accent: #ffffff;
+  --accent-soft-on-1: rgba(147, 51, 234, 0.08);
+  --accent-soft-on-2: rgba(147, 51, 234, 0.14);
+
+  --success-fg: #15803d;
+  --success-solid: #16a34a;
+  --text-on-success: #ffffff;
+  --success-bg-on-1: rgba(22, 163, 74, 0.08);
+  --success-border-on-1: rgba(22, 163, 74, 0.25);
+  --success-bg-on-2: rgba(22, 163, 74, 0.12);
+  --success-border-on-2: rgba(22, 163, 74, 0.35);
+
+  --danger-fg: #b91c1c;
+  --danger-solid: #dc2626;
+  --text-on-danger: #ffffff;
+  --danger-bg-on-1: rgba(220, 38, 38, 0.08);
+  --danger-border-on-1: rgba(220, 38, 38, 0.25);
+  --danger-bg-on-2: rgba(220, 38, 38, 0.12);
+  --danger-border-on-2: rgba(220, 38, 38, 0.35);
+
+  --warning-fg: #b45309;
+  --warning-solid: #d97706;
+  --text-on-warning: #ffffff;
+  --warning-bg-on-1: rgba(217, 119, 6, 0.08);
+  --warning-border-on-1: rgba(217, 119, 6, 0.25);
+  --warning-bg-on-2: rgba(217, 119, 6, 0.12);
+  --warning-border-on-2: rgba(217, 119, 6, 0.35);
+}
